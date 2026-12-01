@@ -1,0 +1,392 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dribbble Clone</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #ffffff;
+            color: #222;
+        }
+
+        /* Navigation Bar */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 25px 6%;
+            border-bottom: 1px solid #eee;
+        }
+
+        .logo {
+            font-size: 30px;
+            font-weight: bold;
+            color: #ea4c89;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: #333;
+            font-size: 15px;
+        }
+
+        nav ul li a:hover {
+            color: #ea4c89;
+        }
+
+        .signup {
+            background: #ea4c89;
+            color: white;
+            padding: 12px 22px;
+            border-radius: 25px;
+            text-decoration: none;
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 90px 20px 60px;
+            background: #fff5f8;
+        }
+
+        .hero h1 {
+            font-size: 45px;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 18px;
+            color: #666;
+            margin-bottom: 30px;
+        }
+
+        .search-box {
+            display: flex;
+            justify-content: center;
+            max-width: 550px;
+            margin: auto;
+        }
+
+        .search-box input {
+            width: 75%;
+            padding: 17px;
+            border: 1px solid #ddd;
+            border-radius: 30px 0 0 30px;
+            outline: none;
+            font-size: 15px;
+        }
+
+        .search-box button {
+            padding: 17px 25px;
+            background: #ea4c89;
+            color: white;
+            border: none;
+            border-radius: 0 30px 30px 0;
+            cursor: pointer;
+        }
+
+        /* Gallery Section */
+        .gallery {
+            padding: 55px 6%;
+        }
+
+        .gallery h2 {
+            font-size: 28px;
+            margin-bottom: 30px;
+        }
+
+        .design-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 25px;
+        }
+
+        .design-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.08);
+            transition: transform 0.3s;
+        }
+
+        .design-card:hover {
+            transform: translateY(-7px);
+        }
+
+        .design-card img {
+            width: 100%;
+            height: 210px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .card-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+        }
+
+        .designer {
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .likes {
+            color: #777;
+            font-size: 14px;
+        }
+
+        /* Call To Action */
+        .cta {
+            text-align: center;
+            background: #fff0f5;
+            padding: 70px 20px;
+            margin-top: 30px;
+        }
+
+        .cta h2 {
+            font-size: 32px;
+            margin-bottom: 15px;
+        }
+
+        .cta p {
+            color: #666;
+            margin-bottom: 25px;
+        }
+
+        .cta a {
+            background: #ea4c89;
+            color: white;
+            padding: 15px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+        }
+
+        /* Footer */
+        footer {
+            background: #222;
+            color: white;
+            text-align: center;
+            padding: 30px;
+            margin-top: 30px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1000px) {
+            .design-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 650px) {
+            nav {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 15px;
+            }
+
+            .hero h1 {
+                font-size: 32px;
+            }
+
+            .design-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .search-box input {
+                width: 70%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <nav>
+        <div class="logo">Dribbble</div>
+
+        <ul>
+            <li><a href="#gallery">Inspiration</a></li>
+            <li><a href="#gallery">Find Work</a></li>
+            <li><a href="#gallery">Learn Design</a></li>
+            <li><a href="#gallery">Go Pro</a></li>
+            <li><a href="#footer">Sign In</a></li>
+        </ul>
+
+        <a href="#footer" class="signup">Sign Up</a>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1>Discover the World's Best Designs</h1>
+
+        <p>
+            Find creative inspiration from talented designers
+            around the world.
+        </p>
+
+        <div class="search-box">
+            <input type="text" id="searchInput"
+                   placeholder="Search for inspiration...">
+
+            <button onclick="searchDesigns()">Search</button>
+        </div>
+    </section>
+
+    <!-- Design Gallery -->
+    <section class="gallery" id="gallery">
+
+        <h2>Explore Popular Designs</h2>
+
+        <div class="design-grid" id="designGrid">
+
+            <!-- Design 1 -->
+            <div class="design-card">
+                <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=600"
+                     alt="Website Design">
+                <div class="card-info">
+                    <span class="designer">Alex Morgan</span>
+                    <span class="likes">♥ 245</span>
+                </div>
+            </div>
+
+            <!-- Design 2 -->
+            <div class="design-card">
+                <img src="https://images.unsplash.com/photo-1558655146-9f40138edfeb?w=600"
+                     alt="Creative Design">
+                <div class="card-info">
+                    <span class="designer">Sarah Design</span>
+                    <span class="likes">♥ 189</span>
+                </div>
+            </div>
+
+            <!-- Design 3 -->
+            <div class="design-card">
+                <img src="https://images.unsplash.com/photo-1559028012-481c04fa702d?w=600"
+                     alt="Web Design">
+                <div class="card-info">
+                    <span class="designer">John Smith</span>
+                    <span class="likes">♥ 320</span>
+                </div>
+            </div>
+
+            <!-- Design 4 -->
+            <div class="design-card">
+                <img src="https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?w=600"
+                     alt="Portfolio Design">
+                <div class="card-info">
+                    <span class="designer">Emma Wilson</span>
+                    <span class="likes">♥ 156</span>
+                </div>
+            </div>
+
+            <!-- Design 5 -->
+            <div class="design-card">
+                <img src="https://images.unsplash.com/photo-1558655146-d09347e92766?w=600"
+                     alt="Graphic Design">
+                <div class="card-info">
+                    <span class="designer">David Miller</span>
+                    <span class="likes">♥ 278</span>
+                </div>
+            </div>
+
+            <!-- Design 6 -->
+            <div class="design-card">
+                <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=600"
+                     alt="Dashboard Design">
+                <div class="card-info">
+                    <span class="designer">Olivia Brown</span>
+                    <span class="likes">♥ 412</span>
+                </div>
+            </div>
+
+            <!-- Design 7 -->
+            <div class="design-card">
+                <img src="https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?w=600"
+                     alt="Creative Portfolio">
+                <div class="card-info">
+                    <span class="designer">James Lee</span>
+                    <span class="likes">♥ 198</span>
+                </div>
+            </div>
+
+            <!-- Design 8 -->
+            <div class="design-card">
+                <img src="https://images.unsplash.com/photo-1545235617-9465d2a55698?w=600"
+                     alt="App Design">
+                <div class="card-info">
+                    <span class="designer">Sophia Taylor</span>
+                    <span class="likes">♥ 365</span>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Call To Action -->
+    <section class="cta">
+        <h2>Find Your Next Design Inspiration</h2>
+
+        <p>
+            Join our creative community and explore amazing designs.
+        </p>
+
+        <a href="#gallery">Explore Now</a>
+    </section>
+
+    <!-- Footer -->
+    <footer id="footer">
+        <p>Created by: YOUR NAME</p>
+        <p>Register Number: YOUR REGISTER NUMBER</p>
+        <p>© 2026 Dribbble Clone Project</p>
+    </footer>
+
+    <!-- Search Function -->
+    <script>
+        function searchDesigns() {
+
+            let input = document.getElementById("searchInput")
+                .value.toLowerCase();
+
+            let cards = document.querySelectorAll(".design-card");
+
+            cards.forEach(function(card) {
+
+                let name = card.querySelector(".designer")
+                    .textContent.toLowerCase();
+
+                if (name.includes(input)) {
+                    card.style.display = "block";
+                } else {
+                    card.style.display = "none";
+                }
+
+            });
+        }
+    </script>
+
+</body>
+</html>
